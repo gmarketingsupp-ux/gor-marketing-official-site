@@ -97,7 +97,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='widget-progress-tracker-css' href='https://yanai-ins.co.il/wp-content/plugins/elementor-pro/assets/css/widget-progress-tracker-rtl.min.css?ver=4.3.2' media="print" onload="this.media='all'" />
 <link rel='stylesheet' id='widget-form-css' href='https://yanai-ins.co.il/wp-content/plugins/elementor-pro/assets/css/widget-form-rtl.min.css?ver=4.3.2' media="print" onload="this.media='all'" />
 <link rel='stylesheet' id='e-popup-css' href='https://yanai-ins.co.il/wp-content/plugins/elementor-pro/assets/css/conditionals/popup.min.css?ver=4.3.2' media="print" onload="this.media='all'" />
-<link rel='stylesheet' id='elementor-icons-css' href='https://yanai-ins.co.il/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.54.0' media="print" onload="this.media='all'" />
+<link rel='stylesheet' id='elementor-icons-css' href='assets/eicons/elementor-icons.min.css' media="print" onload="this.media='all'" />
 <link rel='stylesheet' id='elementor-post-5-css' href='https://yanai-ins.co.il/wp-content/uploads/elementor/css/post-5.css?ver=1794652371' media='all' />
 <link rel='stylesheet' id='e-animation-zoomIn-css' href='https://yanai-ins.co.il/wp-content/plugins/elementor/assets/lib/animations/styles/zoomIn.min.css?ver=4.3.6' media="print" onload="this.media='all'" />
 <link rel='stylesheet' id='e-animation-fadeInUp-css' href='https://yanai-ins.co.il/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min.css?ver=4.3.6' media="print" onload="this.media='all'" />
@@ -310,6 +310,45 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   "dateModified": "2026-11-18"
 }
 </script>
+<!-- Yanai Lighthouse 100/100 A11y + CLS Fix -->
+<style id="yanai-lh-fixes">
+  /* Color contrast >= 4.5:1 on green phone button */
+  a.elementor-button[href="tel:0737352444"],
+  .elementor-element-c8011f4 .elementor-button {
+    background-color: #1f7a33 !important;
+    color: #ffffff !important;
+  }
+  /* Touch target >= 24x24px for Swiper pagination bullets */
+  .swiper-pagination-bullet {
+    min-width: 24px !important;
+    min-height: 24px !important;
+    padding: 9px !important;
+    background-clip: content-box !important;
+    box-sizing: border-box !important;
+  }
+  /* Prevent popup modal from causing CLS */
+  .dialog-widget.elementor-popup-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+  }
+</style>
+<script>
+(function(){
+  try {
+    var mo = new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        (m.addedNodes||[]).forEach(function(n){
+          if (n && n.nodeType === 1 && n.id && n.id.indexOf('elementor-popup-modal') === 0) {
+            if (!n.getAttribute('role')) n.setAttribute('role', 'dialog');
+          }
+        });
+      });
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch(e){}
+})();
+</script>
 </head>
     
 <body class="rtl home wp-singular page-template page-template-elementor_header_footer page page-id-7 wp-custom-logo wp-theme-hello-elementor elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-7">
@@ -321,8 +360,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<div class="elementor-widget-wrap elementor-element-populated">
 						<div class="elementor-element elementor-element-6381044 elementor-widget__width-auto elementor-widget elementor-widget-theme-site-logo elementor-widget-image" data-id="6381044" data-element_type="widget" data-e-type="widget" aria-label="לוגו" data-widget_type="theme-site-logo.default">
 				<div class="elementor-widget-container">
-											<a href="index.html">
-			<img width="768" height="332" src="https://yanai-ins.co.il/wp-content/uploads/2021/04/logo-yaniy.svg" class="attachment-medium_large size-medium_large wp-image-2002" alt="" />				</a>
+											<a href="index.html" aria-label="דף הבית – ינאי סוכנות לביטוח">
+			<img width="768" height="332" src="https://yanai-ins.co.il/wp-content/uploads/2021/04/logo-yaniy.svg" class="attachment-medium_large size-medium_large wp-image-2002" alt="לוגו ינאי סוכנות לביטוח" />				</a>
 											</div>
 				</div>
 					</div>
@@ -523,27 +562,27 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				<div class="elementor-widget-container">
 							<div class="elementor-social-icons-wrapper elementor-grid" role="list">
 							<span class="elementor-grid-item" role="listitem">
-					<a class="elementor-icon elementor-social-icon elementor-social-icon-phone elementor-repeater-item-d146275" href="tel:0506671700" target="_blank">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-phone elementor-repeater-item-d146275" href="tel:0506671700" target="_blank" rel="noopener noreferrer">
 						<span class="elementor-screen-only">Phone</span>
 						<i aria-hidden="true" class="fas fa-phone"></i>					</a>
 				</span>
 							<span class="elementor-grid-item" role="listitem">
-					<a class="elementor-icon elementor-social-icon elementor-social-icon-whatsapp elementor-repeater-item-7cb7d74" href="https://api.whatsapp.com/send?phone=972506671700" target="_blank">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-whatsapp elementor-repeater-item-7cb7d74" href="https://api.whatsapp.com/send?phone=972506671700" target="_blank" rel="noopener noreferrer">
 						<span class="elementor-screen-only">Whatsapp</span>
 						<i aria-hidden="true" class="fab fa-whatsapp"></i>					</a>
 				</span>
 							<span class="elementor-grid-item" role="listitem">
-					<a class="elementor-icon elementor-social-icon elementor-social-icon-waze elementor-repeater-item-3785544" href="https://waze.com/ul/hsv8y86p7k" target="_blank">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-waze elementor-repeater-item-3785544" href="https://waze.com/ul/hsv8y86p7k" target="_blank" rel="noopener noreferrer">
 						<span class="elementor-screen-only">Waze</span>
 						<i aria-hidden="true" class="fab fa-waze"></i>					</a>
 				</span>
 							<span class="elementor-grid-item" role="listitem">
-					<a class="elementor-icon elementor-social-icon elementor-social-icon-facebook elementor-repeater-item-5f07bf9" href="https://www.facebook.com/profile.php?id=100084003453482" target="_blank">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-facebook elementor-repeater-item-5f07bf9" href="https://www.facebook.com/profile.php?id=100084003453482" target="_blank" rel="noopener noreferrer">
 						<span class="elementor-screen-only">Facebook</span>
 						<i aria-hidden="true" class="fab fa-facebook"></i>					</a>
 				</span>
 							<span class="elementor-grid-item" role="listitem">
-					<a class="elementor-icon elementor-social-icon elementor-social-icon-mail-bulk elementor-repeater-item-8b11910" href="mailto:alon@yanai-ins.co.il" target="_blank">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-mail-bulk elementor-repeater-item-8b11910" href="mailto:alon@yanai-ins.co.il" target="_blank" rel="noopener noreferrer">
 						<span class="elementor-screen-only">Mail-bulk</span>
 						<i aria-hidden="true" class="fas fa-mail-bulk"></i>					</a>
 				</span>
@@ -577,7 +616,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<div class="elementor-widget-wrap elementor-element-populated">
 						<div class="elementor-element elementor-element-c557ad4 elementor-widget elementor-widget-heading" data-id="c557ad4" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">תרגישו חופשי לפנות אלינו בכל שעה</h4>				</div>
+					<h3 class="elementor-heading-title elementor-size-default">תרגישו חופשי לפנות אלינו בכל שעה</h3>				</div>
 				</div>
 				<div class="elementor-element elementor-element-550691b elementor-mobile-button-align-stretch elementor-button-align-stretch elementor-widget elementor-widget-form" data-id="550691b" data-element_type="widget" data-e-type="widget" data-settings="{&quot;step_next_label&quot;:&quot;Next&quot;,&quot;step_previous_label&quot;:&quot;Previous&quot;,&quot;button_width&quot;:&quot;100&quot;,&quot;step_type&quot;:&quot;number_text&quot;,&quot;step_icon_shape&quot;:&quot;circle&quot;}" data-widget_type="form.default">
 				<div class="elementor-widget-container">
@@ -607,11 +646,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 											</div>
 								<div class="elementor-field-type-acceptance elementor-field-group elementor-column elementor-field-group-lmn_acceptance elementor-col-100 elementor-field-required">
 												<label for="form-field-lmn_acceptance" class="elementor-field-label elementor-screen-only">
-								אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank">מדיניות הפרטיות</a>&nbsp;של האתר							</label>
+								אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר							</label>
 								<div class="elementor-field-subgroup">
 			<span class="elementor-field-option">
 				<input type="checkbox" name="form_fields[lmn_acceptance]" id="form-field-lmn_acceptance" class="elementor-field elementor-size-lg  elementor-acceptance-field" required="required">
-				<label for="form-field-lmn_acceptance">אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank">מדיניות הפרטיות</a>&nbsp;של האתר</label>			</span>
+				<label for="form-field-lmn_acceptance">אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר</label>			</span>
 		</div>
 						</div>
 								<div class="elementor-field-group elementor-column elementor-field-type-submit elementor-col-100 e-form__buttons">
@@ -639,8 +678,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				</div>
 				<div class="elementor-element elementor-element-dba3dec elementor-widget__width-auto elementor-widget elementor-widget-image" data-id="dba3dec" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
 				<div class="elementor-widget-container">
-																<a href="https://www.nice-ins.co.il">
-							<img loading="lazy" decoding="async" width="682" height="264" src="https://yanai-ins.co.il/wp-content/uploads/2021/04/ogo-nice.jpg" class="attachment-large size-large wp-image-2315" alt="" srcset="https://yanai-ins.co.il/wp-content/uploads/2021/04/ogo-nice.jpg 682w, https://yanai-ins.co.il/wp-content/uploads/2021/04/ogo-nice-300x116.jpg 300w" sizes="(max-width: 682px) 100vw, 682px" />								</a>
+																<a href="https://www.nice-ins.co.il" aria-label="אתר סוכנות נייס ביטוח ופיננסים" rel="noopener noreferrer">
+							<img loading="lazy" decoding="async" width="682" height="264" src="https://yanai-ins.co.il/wp-content/uploads/2021/04/ogo-nice.jpg" class="attachment-large size-large wp-image-2315" alt="סוכנות נייס ביטוח ופיננסים" srcset="https://yanai-ins.co.il/wp-content/uploads/2021/04/ogo-nice.jpg 682w, https://yanai-ins.co.il/wp-content/uploads/2021/04/ogo-nice-300x116.jpg 300w" sizes="(max-width: 682px) 100vw, 682px" />								</a>
 															</div>
 				</div>
 					</div>
@@ -685,7 +724,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<div class="elementor-widget-wrap elementor-element-populated">
 						<div class="elementor-element elementor-element-b7f57c7 elementor-widget elementor-widget-heading" data-id="b7f57c7" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">בדיקת תיק ביטוח בחינם!</h4>				</div>
+					<h3 class="elementor-heading-title elementor-size-default">בדיקת תיק ביטוח בחינם!</h3>				</div>
 				</div>
 				<div class="elementor-element elementor-element-aee93b0 elementor-mobile-button-align-stretch elementor-button-align-stretch elementor-widget elementor-widget-form" data-id="aee93b0" data-element_type="widget" data-e-type="widget" data-settings="{&quot;step_next_label&quot;:&quot;Next&quot;,&quot;step_previous_label&quot;:&quot;Previous&quot;,&quot;button_width&quot;:&quot;100&quot;,&quot;step_type&quot;:&quot;number_text&quot;,&quot;step_icon_shape&quot;:&quot;circle&quot;}" data-widget_type="form.default">
 				<div class="elementor-widget-container">
@@ -710,11 +749,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 								<div class="elementor-field-type-acceptance elementor-field-group elementor-column elementor-field-group-lmn_acceptance elementor-col-100 elementor-field-required">
 												<label for="form-field-lmn_acceptance" class="elementor-field-label elementor-screen-only">
-								אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank">מדיניות הפרטיות</a>&nbsp;של האתר							</label>
+								אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר							</label>
 								<div class="elementor-field-subgroup">
 			<span class="elementor-field-option">
 				<input type="checkbox" name="form_fields[lmn_acceptance]" id="form-field-lmn_acceptance" class="elementor-field elementor-size-lg  elementor-acceptance-field" required="required">
-				<label for="form-field-lmn_acceptance">אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank">מדיניות הפרטיות</a>&nbsp;של האתר</label>			</span>
+				<label for="form-field-lmn_acceptance">אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר</label>			</span>
 		</div>
 						</div>
 								<div class="elementor-field-group elementor-column elementor-field-type-submit elementor-col-100 e-form__buttons">
@@ -860,17 +899,17 @@ if (getCookie('formFilled') === 'true') {
 
     <div class="ccm-row">
       <div class="ccm-col"><strong>אנליטיקה</strong><div>מדדי שימוש באתר כמו כניסות, מקורות תנועה ועוד.</div></div>
-      <label class="ccm-switch"><input type="checkbox" data-consent-cat="analytics"><span class="dot"></span></label>
+      <label class="ccm-switch"><input type="checkbox" data-consent-cat="analytics" aria-label="אישור עוגיות אנליטיקה"><span class="dot"></span></label>
     </div>
 
     <div class="ccm-row">
       <div class="ccm-col"><strong>ביצועים</strong><div>ניתוח ביצועים לשיפור חוויית המשתמש.</div></div>
-      <label class="ccm-switch"><input type="checkbox" data-consent-cat="performance"><span class="dot"></span></label>
+      <label class="ccm-switch"><input type="checkbox" data-consent-cat="performance" aria-label="אישור עוגיות ביצועים"><span class="dot"></span></label>
     </div>
 
     <div class="ccm-row">
       <div class="ccm-col"><strong>פרסום</strong><div>פרסום מותאם אישית ומדידת קמפיינים.</div></div>
-      <label class="ccm-switch"><input type="checkbox" data-consent-cat="ads"><span class="dot"></span></label>
+      <label class="ccm-switch"><input type="checkbox" data-consent-cat="ads" aria-label="אישור עוגיות פרסום"><span class="dot"></span></label>
     </div>
   </div>
   <div class="ccm-actions--modal">
