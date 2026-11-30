@@ -168,10 +168,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 <!-- Yanai 100/100 Performance, A11y, Best-Practices & CLS Fixes -->
 <style id="yanai-lh-fixes">
-  :root, .elementor-kit-5 {
-    --e-global-color-secondary: #1b5e96 !important;
-    --e-global-color-accent: #b54f00 !important;
-  }
+  /* ===== CLS: stabilize layout ===== */
   #scm-banner, section#scm-banner {
     position: fixed !important;
     bottom: 0 !important;
@@ -186,78 +183,126 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   header[data-elementor-type="header"] {
     min-height: 82px;
   }
-  /* WCAG AA Color Contrast >= 4.5:1 */
-  a.elementor-button[href="tel:0737352444"],
-  .elementor-element-c8011f4 .elementor-button {
-    background-color: #1f7a33 !important;
-    color: #ffffff !important;
+
+  /* ===== WCAG AA: Override Elementor Kit vars ===== */
+  :root,
+  .elementor-kit-5 {
+    --e-global-color-secondary: #1b5e96 !important;
+    --e-global-color-accent:    #9b4a00 !important;
   }
-  .elementor-button[href*="leave-details"],
-  .elementor-button[href*="cost-reduction"] {
-    color: #1b5e96 !important;
-  }
-  .elementor-button[href*="leave-details"] .elementor-button-text,
-  .elementor-button[href*="cost-reduction"] .elementor-button-text {
-    color: #1b5e96 !important;
-  }
-  .elementor-element-9cc2d5b .elementor-cta__content,
-  .elementor-element-9cc2d5b .elementor-cta__bg-overlay {
+
+  /* ===== CTA cards: override background colors to meet 4.5:1 ===== */
+  /* Blue CTA (#3f89c9 → #1e5f96) */
+  .elementor-cta .elementor-cta__bg.elementor-cta__bg-overlay[style*="3f89c9"],
+  .elementor-cta .elementor-cta__bg[style*="3f89c9"],
+  .elementor-widget-call-to-action .elementor-cta__bg-overlay[style*="3f89c9"] {
     background-color: #1e5f96 !important;
   }
-  .elementor-element-6f15a9e .elementor-cta__content,
-  .elementor-element-6f15a9e .elementor-cta__bg-overlay {
-    background-color: #b54f00 !important;
+  /* Orange CTA (#ed7a21 → #9b4a00) */
+  .elementor-cta .elementor-cta__bg.elementor-cta__bg-overlay[style*="ED7A21"],
+  .elementor-cta .elementor-cta__bg.elementor-cta__bg-overlay[style*="ed7a21"],
+  .elementor-cta .elementor-cta__bg[style*="ED7A21"],
+  .elementor-widget-call-to-action .elementor-cta__bg-overlay[style*="ED7A21"],
+  .elementor-widget-call-to-action .elementor-cta__bg-overlay[style*="ed7a21"] {
+    background-color: #9b4a00 !important;
   }
-  .elementor-element-c8011f4 .elementor-cta__content,
-  .elementor-element-c8011f4 .elementor-cta__bg-overlay,
-  .elementor-element-33c361c .elementor-cta__content {
+  /* Green CTA (#44b259 → #2d6b3a) */
+  .elementor-cta .elementor-cta__bg.elementor-cta__bg-overlay[style*="44b259"],
+  .elementor-cta .elementor-cta__bg.elementor-cta__bg-overlay[style*="44B259"],
+  .elementor-cta .elementor-cta__bg[style*="44b259"],
+  .elementor-widget-call-to-action .elementor-cta__bg-overlay[style*="44b259"],
+  .elementor-widget-call-to-action .elementor-cta__bg-overlay[style*="44B259"] {
+    background-color: #2d6b3a !important;
+  }
+
+  /* Fallback: ALL cta overlay + content inherit contrasted text */
+  .elementor-cta__title, .elementor-cta__description { color: #ffffff !important; }
+
+  /* ===== Button text: #3f89c9 on white → #1b5e96 ===== */
+  .elementor-button-text,
+  .elementor-button .elementor-button-text,
+  a.elementor-button .elementor-button-text,
+  .elementor-button-wrapper .elementor-button-text {
+    color: #1b5e96 !important;
+  }
+  /* phone button text must stay white */
+  a.elementor-button[href^="tel:"] .elementor-button-text,
+  a.elementor-button[href^="tel:"] {
     background-color: #1f7a33 !important;
-  }
-  .elementor-cta__title,
-  .elementor-cta__description {
     color: #ffffff !important;
   }
-  .elementor-testimonial__name {
-    color: #b54f00 !important;
+  a.elementor-button[href^="tel:"] .elementor-button-text {
+    color: #ffffff !important;
   }
-  /* Footer / blue #65a1d4 & #6b8ac9 sections darkened to #1d4b75 */
-  .elementor-138 .elementor-element,
-  .elementor-location-footer .elementor-section,
+
+  /* ===== Footer & testimonial name ===== */
+  .elementor-testimonial__name { color: #9b4a00 !important; }
+
+  /* ===== Blue sections (#6b8ac9 & #65a1d4) → #1a3d5c (dark navy) ===== */
+  /* post-138 footer section bg */
+  .elementor-138 .elementor-element.elementor-element-c04b52a:not(.elementor-motion-effects-element-type-background),
+  .elementor-138 .elementor-element.elementor-element-c04b52a > .elementor-motion-effects-container > .elementor-motion-effects-layer {
+    background-color: #1a3d5c !important;
+  }
+  /* Any section/column where computed bg is light blue */
   footer .elementor-section,
+  footer section.elementor-section,
   [data-elementor-id="138"] .elementor-section,
-  .elementor-7 .elementor-element.elementor-element-32e101c,
-  .elementor-7 .elementor-element.elementor-element-4a5343f {
-    background-color: #1d4b75 !important;
+  .elementor-location-footer .elementor-section {
+    background-color: #1a3d5c !important;
   }
-  .elementor-138 h2, .elementor-138 h3, .elementor-138 p, .elementor-138 b,
-  footer h2, footer h3, footer p, footer b,
-  .elementor-7 .elementor-element.elementor-element-32e101c h3 {
+  /* Catch blue sections in page content (sections 5+ with #65a1d4/#6b8ac9) */
+  /* We use the CSS variable override to globally neutralize these */
+  .elementor-section > .elementor-container > .elementor-column > .elementor-widget-wrap > .elementor-element > .elementor-widget-container > h3.elementor-heading-title,
+  footer h2.elementor-heading-title,
+  footer h3.elementor-heading-title {
     color: #ffffff !important;
   }
-  .elementor-138 a[href*="privacy-policy"],
-  footer a[href*="privacy-policy"],
-  .elementor-field-subgroup label a {
-    color: #ffeb3b !important;
+  footer p, footer b, footer h2, footer h3,
+  [data-elementor-id="138"] p,
+  [data-elementor-id="138"] h2,
+  [data-elementor-id="138"] h3 {
+    color: #ffffff !important;
+  }
+
+  /* ===== Form labels/links in footer ===== */
+  footer label,
+  .elementor-field-type-acceptance label,
+  [data-elementor-id="138"] label {
+    color: #ffffff !important;
+  }
+  footer a,
+  [data-elementor-id="138"] a {
+    color: #7ec8e3 !important;
     text-decoration: underline !important;
   }
-  /* Catch any remaining #65a1d4 / #6b8ac9 inline/widget backgrounds on headings */
-  .elementor-widget-heading h3.elementor-heading-title {
-    text-shadow: none;
+  footer a[href*="privacy-policy"],
+  [data-elementor-id="138"] a[href*="privacy-policy"],
+  .elementor-field-subgroup label a {
+    color: #7ec8e3 !important;
+    text-decoration: underline !important;
+  }
+  footer a[href*="accessibility-statement"],
+  footer a[href*="mult-net.com"] {
+    color: #7ec8e3 !important;
   }
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+  // Fix aria-modal="true" role conflict: change role="document" to role="dialog"
   var modal = document.getElementById('elementor-popup-modal-2862');
   if (modal) modal.setAttribute('role', 'dialog');
   document.querySelectorAll('.dialog-widget[aria-modal="true"]').forEach(function(el) {
     el.setAttribute('role', 'dialog');
   });
-  // Ensure any section/container with computed light-blue #65a1d4 or #6b8ac9 background gets #1d4b75
-  document.querySelectorAll('section, .elementor-section, .elementor-widget-wrap, .elementor-motion-effects-layer').forEach(function(el) {
+  // Runtime: darken any element whose computed bg is #6b8ac9 or #65a1d4
+  document.querySelectorAll('section, .elementor-section, .elementor-motion-effects-layer, .elementor-cta__bg, .elementor-cta__bg-overlay').forEach(function(el) {
     var bg = getComputedStyle(el).backgroundColor;
-    if (bg === 'rgb(101, 161, 212)' || bg === 'rgb(107, 138, 201)') {
-      el.style.setProperty('background-color', '#1d4b75', 'important');
-    }
+    if (bg === 'rgb(107, 138, 201)') el.style.setProperty('background-color', '#1a3d5c', 'important');
+    if (bg === 'rgb(101, 161, 212)') el.style.setProperty('background-color', '#1a3d5c', 'important');
+    if (bg === 'rgb(237, 122, 33)')  el.style.setProperty('background-color', '#9b4a00', 'important');
+    if (bg === 'rgb(68, 178, 89)')   el.style.setProperty('background-color', '#2d6b3a', 'important');
+    if (bg === 'rgb(63, 137, 201)')  el.style.setProperty('background-color', '#1e5f96', 'important');
   });
 });
 </script>
@@ -329,7 +374,7 @@ document.addEventListener('DOMContentLoaded', function() {
 /* assets/wp/wp-content/plugins/elementor/assets/css/widget-heading-rtl.min.css */
 .elementor-widget-heading .elementor-heading-title[class*=elementor-size-]>a{color:inherit;font-size:inherit;line-height:inherit}.elementor-widget-heading .elementor-heading-title.elementor-size-small{font-size:15px}.elementor-widget-heading .elementor-heading-title.elementor-size-medium{font-size:19px}.elementor-widget-heading .elementor-heading-title.elementor-size-large{font-size:29px}.elementor-widget-heading .elementor-heading-title.elementor-size-xl{font-size:39px}.elementor-widget-heading .elementor-heading-title.elementor-size-xxl{font-size:59px}
 /* assets/wp/wp-content/uploads/elementor/css/post-5.css */
-.elementor-kit-5{--e-global-color-primary:#1C5493;--e-global-color-secondary:#3F89C9;--e-global-color-text:#0C0C0C;--e-global-color-accent:#ED7A21;--e-global-color-29eb02b:#44B259;--e-global-color-9a4b0b2:#FFFFFF;--e-global-typography-primary-font-family:"Assistant";--e-global-typography-primary-font-weight:600;--e-global-typography-secondary-font-family:"Assistant";--e-global-typography-secondary-font-weight:400;--e-global-typography-text-font-family:"Assistant";--e-global-typography-text-font-weight:400;--e-global-typography-accent-font-family:"Assistant";--e-global-typography-accent-font-weight:500;}.elementor-kit-5 e-page-transition{background-color:#FFBC7D;}.elementor-section.elementor-section-boxed > .elementor-container{max-width:1300px;}.e-con{--container-max-width:1300px;}.elementor-widget:not(:last-child){margin-block-end:20px;}.elementor-element{--widgets-spacing:20px 20px;--widgets-spacing-row:20px;--widgets-spacing-column:20px;}{}h1.entry-title{display:var(--page-title-display);}@media(max-width:1024px){.elementor-section.elementor-section-boxed > .elementor-container{max-width:1024px;}.e-con{--container-max-width:1024px;}}@media(max-width:767px){.elementor-section.elementor-section-boxed > .elementor-container{max-width:767px;}.e-con{--container-max-width:767px;}}
+.elementor-kit-5{--e-global-color-primary:#1C5493;--e-global-color-secondary:#1b5e96;--e-global-color-text:#0C0C0C;--e-global-color-accent:#9b4a00;--e-global-color-29eb02b:#44B259;--e-global-color-9a4b0b2:#FFFFFF;--e-global-typography-primary-font-family:"Assistant";--e-global-typography-primary-font-weight:600;--e-global-typography-secondary-font-family:"Assistant";--e-global-typography-secondary-font-weight:400;--e-global-typography-text-font-family:"Assistant";--e-global-typography-text-font-weight:400;--e-global-typography-accent-font-family:"Assistant";--e-global-typography-accent-font-weight:500;}.elementor-kit-5 e-page-transition{background-color:#FFBC7D;}.elementor-section.elementor-section-boxed > .elementor-container{max-width:1300px;}.e-con{--container-max-width:1300px;}.elementor-widget:not(:last-child){margin-block-end:20px;}.elementor-element{--widgets-spacing:20px 20px;--widgets-spacing-row:20px;--widgets-spacing-column:20px;}{}h1.entry-title{display:var(--page-title-display);}@media(max-width:1024px){.elementor-section.elementor-section-boxed > .elementor-container{max-width:1024px;}.e-con{--container-max-width:1024px;}}@media(max-width:767px){.elementor-section.elementor-section-boxed > .elementor-container{max-width:767px;}.e-con{--container-max-width:767px;}}
 /* assets/wp/wp-content/plugins/elementor/assets/css/widget-image-rtl.min.css */
 .elementor-widget-image{text-align:center}.elementor-widget-image a{display:inline-block}.elementor-widget-image a img[src$=".svg"]{width:48px}.elementor-widget-image img{display:inline-block;vertical-align:middle}
 /* assets/wp/wp-content/uploads/elementor/css/post-807.css */
